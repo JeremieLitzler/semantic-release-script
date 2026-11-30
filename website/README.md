@@ -9,11 +9,13 @@ The one-page promotion site, deployed on Netlify. Hand-written static HTML, with
 
   ```bash
   cd website
-  npm install
-  npm run build
+  pnpm install
+  pnpm run build
   ```
 
-- Preview: open `index.html` in a browser, or run `npx serve .` here.
+  The pnpm version comes from `packageManager` in `package.json` (run `corepack enable` once to get it), and the Node version from `.node-version`.
+
+- Preview: open `index.html` in a browser, or run `pnpm dlx serve .` here.
 
 CI does not check that `style.css` matches a fresh build, so rebuild it before you commit.
 
