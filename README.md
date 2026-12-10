@@ -14,6 +14,8 @@ already be logged in (`gh auth login`); in CI, a `GH_TOKEN` in the environment s
 ./scripts/release/release.sh             # the real thing, one gate per step
 ```
 
+New to it? [Adopting release.sh in a project](docs/adopting-release-sh.md) goes from a first local run to a CI workflow.
+
 A real run stops at a human gate before each step. A dry run reaches no remote — no tag pushed, no release created — so its gates guard nothing: it runs straight through, and needs no terminal to answer on. That is what lets a CI job preview a release with `--dry-run` alone. The cost is local: a dry run no longer pauses between its steps.
 
 A real run needs a terminal to answer on, or `--yes` in place of one. A runner has neither: there `/dev/tty` is still a device node, but nothing opens it, so the run stops at the first gate and exits `1` telling you to pass `--yes` — rather than reading the answer it could not get as a decline and going green having released nothing.
